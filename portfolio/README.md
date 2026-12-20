@@ -49,4 +49,4 @@ portfolio/
 ## 스크린샷
 | 데스크톱 | 모바일 | 다크 모드 |
 | :---: | :---: | :---: |
-| <img src="./portfolio/image/desktop.png" alt="데스크톱" width="300" /> | <img src="./portfolio/image/mobile.png" alt="모바일" width="150" /> | <img src="./portfolio/image/darkmode.png" alt="다크모드" width="300" /> |
+| <img src="./image/desktop.png" alt="데스크톱" width="300" /> | <img src="./image/mobile.png" alt="모바일" width="150" /> | <img src="./image/darkmode.png" alt="다크모드" width="300" /> |
