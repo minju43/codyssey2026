@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>정민주 | 개발자 포트폴리오</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome (허용된 외부 아이콘) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- 외부 스타일시트 -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- JavaScript (defer 필수) -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="메인 네비게이션">
+      <a href="#hero" class="nav-logo">Minju.dev</a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="다크 모드 전환">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+        <button type="button" class="icon-btn hamburger-btn" id="hamburger-btn" aria-label="메뉴 열기" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hero section" id="hero">
+      <div class="container hero-content reveal">
+        <p class="hero-subtitle">시스템을 파고드는 개발자를 꿈꾸는</p>
+        <h1 class="hero-title">
+            <span id="typing-text"></span><span class="typing-cursor" aria-hidden="true">|</span>
+        </h1>
+        <p class="hero-desc">
+          시스템 보안에 관심이 많으며
+          직접 구현하며 본질을 이해하는 데 관심을 가집니다.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+          <a href="#contact" class="btn btn-outline">연락하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Section -->
+    <section class="about section" id="about">
+      <div class="container reveal">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+          <div class="about-img-wrapper">
+            <img src="image/20260319_163655_788.jpg" alt="프로필 사진" class="about-img" />
+          </div>
+          <div class="about-text">
+            <h3>컴퓨터융합학부 23학번</h3>
+            <p>
+                양자 알고리즘 4자 정량 대시보드, 1인 가구를 위한 도우미 앱, 표정 인식 리듬 게임, 노인 취업 지원 앱
+            </p>
+            <ul class="about-highlights">
+              <li><i class="fa-solid fa-check"></i> 문제 해결 중심의 프로토타입 제작</li>
+              <li><i class="fa-solid fa-check"></i> 리눅스(Ubuntu) &amp; Docker 기반 개발 환경 활용</li>
+              <li><i class="fa-solid fa-check"></i> 시스템 보안 및 웹 기초 역량 강화</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Skills Section -->
+    <section class="skills section" id="skills">
+      <div class="container reveal">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Languages</h3>
+            <ul class="skill-list">
+              <li>C</li>
+              <li>Python</li>
+              <li>Java</li>
+              <li>JavaScript (ES6+)</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Web &amp; Frontend</h3>
+            <ul class="skill-list">
+              <li>HTML5 (Semantic)</li>
+              <li>CSS3 (Flexbox / Grid)</li>
+              <li>DOM &amp; Fetch API</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Tools &amp; Environment</h3>
+            <ul class="skill-list">
+              <li>Linux (Ubuntu)</li>
+              <li>Docker</li>
+              <li>Git / GitHub</li>
+              <li>VS Code</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Projects Section (GitHub API) -->
+    <section class="projects section" id="projects">
+      <div class="container reveal">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-desc">GitHub API를 통해 실시간으로 불러온 저장소 목록입니다.</p>
+
+        <!-- 보너스: 언어별 필터 버튼 컨테이너 -->
+        <div class="filter-buttons" id="filter-buttons" role="group" aria-label="언어별 프로젝트 필터"></div>
+
+        <!-- 상태별 UI (로딩 / 성공 / 에러 / 빈 상태)가 렌더링되는 영역 -->
+        <div id="projects-container" class="projects-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 5. Contact Section -->
+    <section class="contact section" id="contact">
+      <div class="container reveal">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-desc">협업 제안이나 궁금한 점이 있다면 아래 폼으로 메시지를 남겨주세요.</p>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" placeholder="홍길동" required />
+            <span class="error-message" id="name-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" placeholder="example@email.com" required />
+            <span class="error-message" id="email-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" rows="5" placeholder="메시지를 입력해주세요." required></textarea>
+            <span class="error-message" id="message-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">메시지 보내기</button>
+          <p class="form-success hidden" id="form-success" role="status">
+            메시지가 성공적으로 전송되었습니다! 확인 후 회신드리겠습니다.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 정민주. All rights reserved.</p>
+      <div class="social-links">
+        <a href="https://github.com/minju43" target="_blank" rel="noopener noreferrer" aria-label="GitHub 프로필">
+          <i class="fa-brands fa-github"></i> GitHub
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="맨 위로 이동">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+</body>
+</html>

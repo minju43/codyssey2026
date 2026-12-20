@@ -1,11 +1,18 @@
-import sys
-import json
-import os
-import random
-import datetime
+import sys 
+# 파이썬 인터프리터 자체를 제어 sys.exit(0) - 정상 종료
+import json 
+# 딕셔너리, 리스트 데이터를 state.json 텍스트 파일로 저장(dump), 불러오기(load)에 필수적
+import os 
+# 운영체제의 파일 시스템에 접근하기 위해 사용 -> state.json 파일리 컴퓨터에 존재하는지(os.path.exists) 확인하는 용도
+import random 
+#무작위로 문제를 뽑기 위해 사용
+import datetime 
+#플레이 기록을 남길 때 게임을 끝낸 정확한 날짜와 시각을 측정하기 위해 사용
 
 class Quiz:
     def __init__(self, question, choices, answer, hint="제공된 힌트가 없습니다."):
+    # Quiz로 새 문제 객체를 만들 때 자동으로 실행되는 생성자(초기화 메서드)
+    # 외부에서 넘겨받은 문제 지문, 선택지 리스트, 정답 번호, 힌트를 객체 자신의 변수(self.xxx)에 저장
         self.question = question
         self.choices = choices
         self.answer = answer
@@ -29,14 +36,16 @@ class Quiz:
             "answer": self.answer,
             "hint": self.hint
         }
-        
+        # json.dump() 함수는 기본 자료혀만 JSON으로 바꿀 수 있음 -> 파일에 저장하기 직전에 반드시 표준 딕셔너리로 변환해 줘야 함(TypeError 조심)
 class QuizGame:
     def __init__(self):
         self.best_score = 0
         self.quizzes = []
         self.history = []
+        # 게임이 시작될 때 최고 점수, 문제 목록, 기록을 초기화 / self.load_data()를 호출
         
         if not self.load_data():
+            #load_data()는 파일 불러오기에 성공하면 True, 파일이 없거나 깨져 있으면 False 반환
             self.quizzes = [
             Quiz(
                 "세계에서 가장 넓은 면적을 가진 나라는?", 
@@ -73,6 +82,7 @@ class QuizGame:
             
     def play_quiz(self):
         if not self.quizzes:
+            #등록된 퀴즈가 0일 때 발생하는 에러를 사전에 차단
             print("등록된 퀴즈가 없습니다. 퀴즈를 먼저 추가해 주세요. 😅")
             return
         
@@ -96,10 +106,12 @@ class QuizGame:
         print(f"\n📑 퀴즈를 시작합니다! 문제의 개수는 {play_count} 개입니다.")
         correct_count = 0
         selected_quizzes = random.sample(self.quizzes, play_count)
+        # 중복 없이 뽑기를 위해
         
         for i, quiz in enumerate(selected_quizzes, 1):
             quiz.display(i)
             hint_used = False
+            # 각 문제가 시작될 때마다 False로 리셋되는 불리언 플래그
             while True:
                 
                 try:
@@ -143,6 +155,7 @@ class QuizGame:
             self.best_score = correct_count
         print("========================================")
         now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        # 현재 시각 객체를 문자열로 바꿈 -> 날짜 객체는 그대로 JSON 파일에 저장할 수 없음, 문자열로 포맷팀(strftime)
         self.history.append({"date": now, "played": play_count, "score": correct_count})
         self.save_data()
         
@@ -201,13 +214,13 @@ class QuizGame:
                     return
                 if 1 <= del_idx <= len(self.quizzes):
                     deleted = self.quizzes.pop(del_idx - 1)
+                    #사용자는 화면에서 1부터 시작하는 번호를 보지만, 실제 인덱스는 0부터 시작
                     self.save_data()
                     return
                 else:
                     print("⚠️ 목록에 없는 번호입니다.")
             except ValueError:
                 print("⚠️ 숫자를 입력하세요.")
-                    
             
     def show_quizzes(self):
         if not self.quizzes:
@@ -220,6 +233,7 @@ class QuizGame:
         print("========================================")
             
     def show_score(self):
+        #역대 최고 점수와 최근 5판의 플레이 이력을 보여 줌
         print("\n========================================")
         print(f"🎮 최고 점수: {self.best_score}점")
         print("========================================")
@@ -231,7 +245,9 @@ class QuizGame:
                 played = record.get('played', 0)
                 score = record.get('score', 0)
                 percent = int((score / played) * 100) if played > 0 else 0
+                # 0이 분모가 되는 상황을 막음
                 print(f"- {record.get('date', '기록 없음')} | {played}문제 중 {score}점 ({percent}%)")
+                #state.json에 'date'라는 키가 누락되어 있더라도 프로그램이 KeyError로 뻗지 않고 '기록 없음'이라는 대체 텍스트를 안전하게 띄우기 위해 .get() 사용
                 print("========================================")
     
     def display_menu(self):
@@ -253,7 +269,9 @@ class QuizGame:
                 "best_score": self.best_score,
                 "history": self.history
             }
+            # 리스트 컴프리센션 문법 -> self.quizzes 안에 들어있는 모든 Quiz 객체들의 .to_dict() 메서드를 호출해 한 줄 만에 딕셔너리 리스트로 변환
             with open("state.json", "w", encoding="utf-8") as f:
+                # f.close()를 깜빡하면 파일이 잠기거나 데이터 손실이 생길 수 있음 with 블록을 쓰면 파이썬이 자동으로 파일을 안전하게 닫아 줌
                 json.dump(data, f, ensure_ascii=False, indent=4)
         except Exception as e:
             print(f"⚠️ 데이터 저장 중 오류가 발생했습니다: {e}")
@@ -278,6 +296,7 @@ class QuizGame:
         except (json.JSONDecodeError, KeyError) as e:
             print("⚠️ 데이터 파일이 손상되었습니다. 기본 데이터로 시작합니다.")
             return False
+        # 파일 내용이 지워져 문법이 깨지거나 필수 데이터 항목을 지웠을 때 False를 반환해 기본 데이터로 복구되도록
     
     def run(self):
         while True:
@@ -325,3 +344,4 @@ class QuizGame:
 if __name__ == "__main__":
     game = QuizGame()
     game.run()
+# 파일을 직접 실행했을 때만 게임을 시작하고 다른 파일에서 import로 가져다 쓸 때는 게임이 저절로 켜지지 않게 막아주는 파이썬 표준 관례
